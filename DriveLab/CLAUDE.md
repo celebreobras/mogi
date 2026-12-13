@@ -37,6 +37,7 @@ DriveLab/
 - `ToggleParkingIntent` é `LiveActivityIntent` (roda no processo do app para iniciar a Live Activity). Os demais intents rodam na extensão. Todo intent registra o processo no log, para conferir no aparelho.
 - Deployment target iOS 26.0, Swift 5 language mode (migração para Swift 6 no ROADMAP).
 - O painel web é opcional; o app funciona sem ele. Config pública em `/api/config`, comandos autenticados em `/api/command/:id`.
+- Painel publicado na Vercel: projeto `drivelab-painel` (time Hobby do usuário), raiz `DriveLab/web`, produção em https://drivelab-painel.vercel.app. Deploy feito pelo MCP da Vercel a partir da branch `claude/clever-gauss-oq1inx`. `DRIVELAB_TOKEN` ainda não definido (comandos respondem 503 até o usuário criar o token nas variáveis do projeto). O proxy da nuvem bloqueia *.vercel.app; teste com a ferramenta `web_fetch_vercel_url` do MCP.
 
 ## Validação
 - Linux (nuvem do Claude Code, sem Swift instalado): `sudo scripts/linux-swift.sh` baixa a imagem oficial `swift:6.2-noble` do Docker Hub (download.swift.org é bloqueado pelo proxy) e roda `swift test` via chroot. Último resultado: 18 testes, 17 passaram, 1 pulado (internet), 0 falhas; compila sem avisos em Swift 6. Para checar só sintaxe dos arquivos SwiftUI: `swiftc -parse arquivo.swift` dentro do chroot.

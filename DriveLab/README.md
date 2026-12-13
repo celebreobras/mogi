@@ -14,7 +14,7 @@ App iOS pessoal para explorar, dentro das regras oficiais da Apple, o que um app
 | **Navegador** | WKWebView com pesquisa Google, favoritos, histórico, voltar/avançar, tela cheia, atalhos e mídia | Não existe caminho oficial |
 | **Mídia** | AVPlayer, clipe local, streams HLS de teste da Apple, AirPlay, Reproduzindo | Áudio pelo carro; vídeo só em veículos com "video in car" e parados |
 | **Laboratório** | iOS, modelo, conexão, rotas de áudio, cenas, atividade dos widgets, registro de eventos, roteiro de testes e relatório | — |
-| **Painel web** (opcional) | Next.js na Vercel: configuração remota, ping, comandos autenticados e simulador dos widgets | — |
+| **Painel web** (opcional) | [drivelab-painel.vercel.app](https://drivelab-painel.vercel.app) — Next.js na Vercel: configuração remota, ping, comandos autenticados e simulador dos widgets | — |
 
 ## Começo rápido
 

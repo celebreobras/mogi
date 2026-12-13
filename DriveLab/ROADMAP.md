@@ -19,7 +19,9 @@ Ordem pensada para chegar o mais rápido possível a um app instalado e testado 
 - [ ] Ajustar intervalos de atualização com base no consumo real de orçamento.
 
 ## Fase 4: painel web (opcional)
-- [ ] Deploy na Vercel (projeto com raiz `DriveLab/web`), definir `DRIVELAB_TOKEN` (≥ 16 caracteres) nas variáveis de ambiente.
+- [x] Deploy na Vercel: https://drivelab-painel.vercel.app (projeto `drivelab-painel`, raiz `DriveLab/web`).
+- [ ] **Usuário:** criar `DRIVELAB_TOKEN` (≥ 16 caracteres) em Vercel → drivelab-painel → Settings → Environment Variables e fazer redeploy; salvar o mesmo token no app (Laboratório → Ajustes).
+- [ ] Conferir no Safari do iPhone se https://drivelab-painel.vercel.app/api/ping abre sem pedir login da Vercel (se pedir, desligar Vercel Authentication em Settings → Deployment Protection).
 - [ ] Colocar a URL `/api/config` no app (Laboratório → Ajustes) ou em `DRIVE_CONFIG_URL`.
 - [ ] Cadastrar comandos reais (ex.: automações de casa via webhook) com `DRIVELAB_FORWARD_<ID>`.
 
