@@ -1,0 +1,143 @@
+name: Drive Lab • iOS
+
+# Compila e testa o Drive Lab em um Mac na nuvem do GitHub.
+# Repositório público: runners padrão são gratuitos e sem limite de minutos.
+# O IPA gerado NÃO é assinado: precisa ser reassinado para instalar (INSTALLATION.md).
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths: ['DriveLab/**', '.github/workflows/drivelab-ios.yml']
+  pull_request:
+    paths: ['DriveLab/**', '.github/workflows/drivelab-ios.yml']
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: 'Imagem macOS (macos-26 = Xcode 26; xcode-27 = Xcode 27 / SDK iOS 27)'
+        default: macos-26
+        type: choice
+        options: [macos-26, xcode-27]
+      release:
+        description: 'Publicar o IPA na release "drivelab-latest"'
+        default: false
+        type: boolean
+
+concurrency:
+  group: drivelab-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: DriveLab
+
+jobs:
+  core-linux:
+    name: Núcleo (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.2-noble
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        run: swift test
+
+  ios:
+    name: App + widgets (${{ inputs.runner || 'macos-26' }})
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Seleciona o Xcode mais recente da imagem
+        run: |
+          latest="$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)"
+          sudo xcode-select -s "$latest"
+          mkdir -p build
+          { sw_vers; xcodebuild -version; xcodebuild -showsdks | grep -i ios; } | tee build/environment.txt
+
+      - name: Projeto Xcode em dia com o gerador
+        run: |
+          python3 scripts/generate_xcodeproj.py
+          git diff --exit-code -- DriveLab.xcodeproj || { echo "::error::Rode scripts/generate_xcodeproj.py e faça commit."; exit 1; }
+
+      - name: Testes do núcleo (macOS)
+        run: scripts/build.sh test
+
+      - name: Compila para o simulador
+        run: scripts/build.sh sim
+
+      - name: Compila para iPhone e gera IPA sem assinatura
+        run: scripts/build.sh ipa
+
+      - name: Anota erros do compilador
+        if: failure()
+        run: |
+          grep -E "^/.*: error: " build/xcodebuild.log | sort -u | head -40 | while IFS= read -r line; do
+            file="${line%%:*}"; rest="${line#*:}"; ln="${rest%%:*}"
+            echo "::error file=${file#$GITHUB_WORKSPACE/},line=${ln}::${line##*error: }"
+          done || true
+
+      - name: Artefatos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DriveLab-${{ github.run_number }}
+          path: |
+            DriveLab/build/DriveLab-unsigned.ipa
+            DriveLab/build/xcodebuild.log
+            DriveLab/build/swift-test.log
+            DriveLab/build/environment.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
+      # Os logs também vão para uma branch própria, legível por sessões do Claude Code
+      # (o proxy dessas sessões não acessa a API de Actions).
+      - name: Relatório na branch claude/drivelab-ci-reports
+        if: always() && github.event_name != 'pull_request'
+        working-directory: .
+        run: |
+          mkdir -p /tmp/report && cd /tmp/report
+          cp "$GITHUB_WORKSPACE"/DriveLab/build/{environment.txt,swift-test.log} . 2>/dev/null || true
+          grep -E "error:|warning:|BUILD|\*\*" "$GITHUB_WORKSPACE/DriveLab/build/xcodebuild.log" 2>/dev/null | sort -u | head -400 > xcodebuild-summary.txt || true
+          tail -c 400000 "$GITHUB_WORKSPACE/DriveLab/build/xcodebuild.log" > xcodebuild-tail.log 2>/dev/null || true
+          echo "commit=${GITHUB_SHA} ref=${GITHUB_REF_NAME} run=${GITHUB_RUN_NUMBER} status=${{ job.status }} runner=${{ inputs.runner || 'macos-26' }}" > STATUS.txt
+          git init -q -b r && git add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "CI ${GITHUB_RUN_NUMBER}: ${{ job.status }} (${GITHUB_SHA::7})"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:refs/heads/claude/drivelab-ci-reports
+
+      - name: Publica release drivelab-latest
+        if: success() && (github.ref == 'refs/heads/main' || inputs.release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: drivelab-latest
+          name: Drive Lab (build mais recente, sem assinatura)
+          prerelease: true
+          make_latest: false
+          files: DriveLab/build/DriveLab-unsigned.ipa
+          body: |
+            Build automático do commit ${{ github.sha }}.
+            Este IPA NÃO está assinado. Ele não instala sozinho: precisa ser reassinado
+            com a sua Conta Apple (Xcode no Mac ou uma ferramenta como SideStore).
+            Veja DriveLab/INSTALLATION.md.
+
+  web:
+    name: Painel web
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: DriveLab/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: DriveLab/web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

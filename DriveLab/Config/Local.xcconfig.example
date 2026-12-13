@@ -1,0 +1,5 @@
+// Copie para Config/Local.xcconfig (ignorado pelo Git) e preencha.
+// O ID do time aparece em Xcode → Settings → Accounts → seu Apple ID → Personal Team.
+DEVELOPMENT_TEAM = ABCDE12345
+// LAB_ID = br.dev.seunome.drivelab42
+// DRIVE_CONFIG_URL = https:/$()/seu-painel.vercel.app/api/config

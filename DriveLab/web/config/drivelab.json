@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "title": "Drive Lab",
+  "note": "Teste os widgets com o veículo parado.",
+  "places": [
+    { "id": "sbc", "name": "São Bernardo", "latitude": -23.69, "longitude": -46.55 },
+    { "id": "alphaville", "name": "Alphaville", "latitude": -23.5, "longitude": -46.85 }
+  ],
+  "commands": [
+    {
+      "id": "painel.ping",
+      "title": "Ping do painel",
+      "symbol": "antenna.radiowaves.left.and.right",
+      "method": "GET",
+      "url": "/api/ping"
+    },
+    {
+      "id": "painel.echo",
+      "title": "Eco autenticado",
+      "symbol": "paperplane.fill",
+      "method": "POST",
+      "url": "/api/command/echo",
+      "body": "{\"origem\":\"widget\"}",
+      "auth": "panel"
+    }
+  ],
+  "sites": [
+    { "id": "tracker", "title": "Chevrolet", "url": "https://www.chevrolet.com.br/" }
+  ],
+  "updatedAt": "2026-12-13"
+}

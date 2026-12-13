@@ -1,356 +1,483 @@
 // !$*UTF8*$!
 {
-archiveVersion = 1;
-classes = {
-};
-objectVersion = 56;
-objects = {
-E0C46FC9C6960273B8657C66 = {
-isa = PBXFileReference;
-lastKnownFileType = folder.assetcatalog;
-path = "App/Assets.xcassets";
-sourceTree = "<group>";
-};
-BB28CCFB4BF52CF1D8946401 = {
-isa = PBXFileReference;
-lastKnownFileType = sourcecode.swift;
-path = "App/DriveLab.swift";
-sourceTree = "<group>";
-};
-A2CDD2B51B9CC7AF9D7B2D55 = {
-isa = PBXFileReference;
-lastKnownFileType = text.plist.xml;
-path = "App/Info.plist";
-sourceTree = "<group>";
-};
-CFE0EB6E4BB63A7D0998194B = {
-isa = PBXFileReference;
-lastKnownFileType = text.xml;
-path = "App/PrivacyInfo.xcprivacy";
-sourceTree = "<group>";
-};
-6B75FEADB0271303C5E4E46D = {
-isa = PBXFileReference;
-lastKnownFileType = file;
-path = "App/Signal.mp4";
-sourceTree = "<group>";
-};
-B0648D60B5F7B5D11FC693A1 = {
-isa = PBXFileReference;
-lastKnownFileType = sourcecode.swift;
-path = "Core/Model.swift";
-sourceTree = "<group>";
-};
-DF7474502A9CAB4E0EBCE7C5 = {
-isa = PBXFileReference;
-lastKnownFileType = sourcecode.swift;
-path = "Tests/Check.swift";
-sourceTree = "<group>";
-};
-EAA07031DF34C01A168A2566 = {
-isa = PBXFileReference;
-lastKnownFileType = sourcecode.swift;
-path = "Widgets/DriveWidgets.swift";
-sourceTree = "<group>";
-};
-E81B39B863BE773D8B0C646D = {
-isa = PBXFileReference;
-lastKnownFileType = text.plist.xml;
-path = "Widgets/Info.plist";
-sourceTree = "<group>";
-};
-E1258EB7CDE49C28D5FB3E48 = {
-isa = PBXFileReference;
-lastKnownFileType = text.xml;
-path = "Widgets/PrivacyInfo.xcprivacy";
-sourceTree = "<group>";
-};
-181ADB50550F067299C476DE = {
-isa = PBXFileReference;
-explicitFileType = "wrapper.app-extension";
-path = DriveWidgets.appex;
-sourceTree = BUILT_PRODUCTS_DIR;
-includeInIndex = 0;
-};
-4991CB8C6E3020C607697B05 = {
-isa = PBXBuildFile;
-fileRef = B0648D60B5F7B5D11FC693A1;
-};
-F7A0E7FFB9DC541AA1B477E5 = {
-isa = PBXBuildFile;
-fileRef = EAA07031DF34C01A168A2566;
-};
-5B1F93A663AE5F0EEB0BDAB8 = {
-isa = PBXBuildFile;
-fileRef = E1258EB7CDE49C28D5FB3E48;
-};
-6C8E5CEC48C99517EBCDE05F = {
-isa = PBXSourcesBuildPhase;
-buildActionMask = 2147483647;
-files = (4991CB8C6E3020C607697B05,F7A0E7FFB9DC541AA1B477E5,);
-runOnlyForDeploymentPostprocessing = 0;
-};
-00339E3035B64A78E9D34F04 = {
-isa = PBXFrameworksBuildPhase;
-buildActionMask = 2147483647;
-files = ();
-runOnlyForDeploymentPostprocessing = 0;
-};
-777A8D4FAB91D60416DC30DE = {
-isa = PBXResourcesBuildPhase;
-buildActionMask = 2147483647;
-files = (5B1F93A663AE5F0EEB0BDAB8,);
-runOnlyForDeploymentPostprocessing = 0;
-};
-DF487D657C785C8BA4F213A5 = {
-isa = XCBuildConfiguration;
-name = Debug;
-buildSettings = {
-INFOPLIST_FILE = "Widgets/Info.plist";
-PRODUCT_NAME = "$(TARGET_NAME)";
-PRODUCT_BUNDLE_IDENTIFIER = "$(LAB_ID).widgets";
-CODE_SIGN_STYLE = Automatic;
-LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks","@executable_path/../../Frameworks",);
-SKIP_INSTALL = YES;
-APPLICATION_EXTENSION_API_ONLY = YES;
-};
-};
-F4AEE9030CDD48FA9CD3178F = {
-isa = XCBuildConfiguration;
-name = Release;
-buildSettings = {
-INFOPLIST_FILE = "Widgets/Info.plist";
-PRODUCT_NAME = "$(TARGET_NAME)";
-PRODUCT_BUNDLE_IDENTIFIER = "$(LAB_ID).widgets";
-CODE_SIGN_STYLE = Automatic;
-LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks","@executable_path/../../Frameworks",);
-SKIP_INSTALL = YES;
-APPLICATION_EXTENSION_API_ONLY = YES;
-};
-};
-1FEF453E39B20A92122B8024 = {
-isa = XCConfigurationList;
-buildConfigurations = (DF487D657C785C8BA4F213A5,F4AEE9030CDD48FA9CD3178F,);
-defaultConfigurationIsVisible = 0;
-defaultConfigurationName = Release;
-};
-72FF22851716B9E8659A0799 = {
-isa = PBXNativeTarget;
-name = DriveWidgets;
-productName = DriveWidgets;
-productReference = 181ADB50550F067299C476DE;
-productType = "com.apple.product-type.app-extension";
-buildConfigurationList = 1FEF453E39B20A92122B8024;
-buildPhases = (6C8E5CEC48C99517EBCDE05F,00339E3035B64A78E9D34F04,777A8D4FAB91D60416DC30DE,);
-buildRules = ();
-dependencies = ();
-};
-7D1043473D55BFA90E8530D3 = {
-isa = PBXFileReference;
-explicitFileType = wrapper.application;
-path = DriveLab.app;
-sourceTree = BUILT_PRODUCTS_DIR;
-includeInIndex = 0;
-};
-DED83F3A445BBE89893AEBD2 = {
-isa = PBXBuildFile;
-fileRef = E0C46FC9C6960273B8657C66;
-};
-44A1352D22FF799DCDEB52AB = {
-isa = PBXBuildFile;
-fileRef = BB28CCFB4BF52CF1D8946401;
-};
-302961ACB7855E66D4BFB71A = {
-isa = PBXBuildFile;
-fileRef = CFE0EB6E4BB63A7D0998194B;
-};
-26B9AD9696AA6DA497106A47 = {
-isa = PBXBuildFile;
-fileRef = 6B75FEADB0271303C5E4E46D;
-};
-44A9CDA513054EB86BF193AE = {
-isa = PBXBuildFile;
-fileRef = B0648D60B5F7B5D11FC693A1;
-};
-2A13AC94185AC933BC436F7B = {
-isa = PBXSourcesBuildPhase;
-buildActionMask = 2147483647;
-files = (44A1352D22FF799DCDEB52AB,44A9CDA513054EB86BF193AE,);
-runOnlyForDeploymentPostprocessing = 0;
-};
-379AFB5C3817D6E3EF553253 = {
-isa = PBXFrameworksBuildPhase;
-buildActionMask = 2147483647;
-files = ();
-runOnlyForDeploymentPostprocessing = 0;
-};
-668E489EAA4CDFDBDBC9FAF4 = {
-isa = PBXResourcesBuildPhase;
-buildActionMask = 2147483647;
-files = (DED83F3A445BBE89893AEBD2,302961ACB7855E66D4BFB71A,26B9AD9696AA6DA497106A47,);
-runOnlyForDeploymentPostprocessing = 0;
-};
-D799BAE6088A90139B415FCC = {
-isa = PBXContainerItemProxy;
-containerPortal = 98F54143AB4E86B28C3AFEE0;
-proxyType = 1;
-remoteGlobalIDString = 72FF22851716B9E8659A0799;
-remoteInfo = DriveWidgets;
-};
-E9FAD0C6CD43534327C0AF90 = {
-isa = PBXTargetDependency;
-target = 72FF22851716B9E8659A0799;
-targetProxy = D799BAE6088A90139B415FCC;
-};
-265BC4FD28C528304F1AC67C = {
-isa = PBXBuildFile;
-fileRef = 181ADB50550F067299C476DE;
-settings = {
-ATTRIBUTES = (RemoveHeadersOnCopy,);
-};
-};
-CFFF27C96089B93150F3553B = {
-isa = PBXCopyFilesBuildPhase;
-buildActionMask = 2147483647;
-files = (265BC4FD28C528304F1AC67C,);
-runOnlyForDeploymentPostprocessing = 0;
-dstPath = "";
-dstSubfolderSpec = 13;
-name = "Embed App Extensions";
-};
-3A77CD648711364E9A877D62 = {
-isa = XCBuildConfiguration;
-name = Debug;
-buildSettings = {
-INFOPLIST_FILE = "App/Info.plist";
-PRODUCT_NAME = "$(TARGET_NAME)";
-PRODUCT_BUNDLE_IDENTIFIER = "$(LAB_ID)";
-CODE_SIGN_STYLE = Automatic;
-LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks",);
-ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-};
-};
-066776A1C212750E8BE506A2 = {
-isa = XCBuildConfiguration;
-name = Release;
-buildSettings = {
-INFOPLIST_FILE = "App/Info.plist";
-PRODUCT_NAME = "$(TARGET_NAME)";
-PRODUCT_BUNDLE_IDENTIFIER = "$(LAB_ID)";
-CODE_SIGN_STYLE = Automatic;
-LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks",);
-ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-};
-};
-F59654F89F3F2EAB8A5C2232 = {
-isa = XCConfigurationList;
-buildConfigurations = (3A77CD648711364E9A877D62,066776A1C212750E8BE506A2,);
-defaultConfigurationIsVisible = 0;
-defaultConfigurationName = Release;
-};
-B7CC768EC3CDB4B97D360AC3 = {
-isa = PBXNativeTarget;
-name = DriveLab;
-productName = DriveLab;
-productReference = 7D1043473D55BFA90E8530D3;
-productType = "com.apple.product-type.application";
-buildConfigurationList = F59654F89F3F2EAB8A5C2232;
-buildPhases = (2A13AC94185AC933BC436F7B,379AFB5C3817D6E3EF553253,668E489EAA4CDFDBDBC9FAF4,CFFF27C96089B93150F3553B,);
-buildRules = ();
-dependencies = (E9FAD0C6CD43534327C0AF90,);
-};
-FE0A091FDBFB3E9C31B7A1BD = {
-isa = PBXGroup;
-children = (181ADB50550F067299C476DE,7D1043473D55BFA90E8530D3,);
-sourceTree = "<group>";
-name = Products;
-};
-FC4A695F02A8A53A129DCB9A = {
-isa = PBXGroup;
-children = (E0C46FC9C6960273B8657C66,BB28CCFB4BF52CF1D8946401,A2CDD2B51B9CC7AF9D7B2D55,CFE0EB6E4BB63A7D0998194B,6B75FEADB0271303C5E4E46D,);
-sourceTree = "<group>";
-name = App;
-};
-BF8A6678A1E36E3D2C45861B = {
-isa = PBXGroup;
-children = (EAA07031DF34C01A168A2566,E81B39B863BE773D8B0C646D,E1258EB7CDE49C28D5FB3E48,);
-sourceTree = "<group>";
-name = Widgets;
-};
-68836C550EE20FAE0E06B299 = {
-isa = PBXGroup;
-children = (B0648D60B5F7B5D11FC693A1,);
-sourceTree = "<group>";
-name = Core;
-};
-39FDEC1194D94212B871A28B = {
-isa = PBXGroup;
-children = (DF7474502A9CAB4E0EBCE7C5,);
-sourceTree = "<group>";
-name = Tests;
-};
-AC532DF29F2C1A65E3323AA4 = {
-isa = PBXGroup;
-children = (FC4A695F02A8A53A129DCB9A,BF8A6678A1E36E3D2C45861B,68836C550EE20FAE0E06B299,39FDEC1194D94212B871A28B,FE0A091FDBFB3E9C31B7A1BD,);
-sourceTree = "<group>";
-name = "Drive Lab";
-};
-6D9B9DD29F9DCCD7549C1145 = {
-isa = XCBuildConfiguration;
-name = Debug;
-buildSettings = {
-LAB_ID = br.dev.lbj.drivelab1ec5b2;
-SDKROOT = iphoneos;
-IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-SWIFT_VERSION = 5.0;
-TARGETED_DEVICE_FAMILY = 1;
-CLANG_ENABLE_MODULES = YES;
-SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-SUPPORTS_MACCATALYST = NO;
-SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-DEBUG_INFORMATION_FORMAT = dwarf;
-SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-ENABLE_TESTABILITY = YES;
-};
-};
-EA985B5CD05185104713A7C3 = {
-isa = XCBuildConfiguration;
-name = Release;
-buildSettings = {
-LAB_ID = br.dev.lbj.drivelab1ec5b2;
-SDKROOT = iphoneos;
-IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-SWIFT_VERSION = 5.0;
-TARGETED_DEVICE_FAMILY = 1;
-CLANG_ENABLE_MODULES = YES;
-SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-SUPPORTS_MACCATALYST = NO;
-SWIFT_OPTIMIZATION_LEVEL = "-O";
-DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-};
-};
-2E8B756EC247926368D447E7 = {
-isa = XCConfigurationList;
-buildConfigurations = (6D9B9DD29F9DCCD7549C1145,EA985B5CD05185104713A7C3,);
-defaultConfigurationIsVisible = 0;
-defaultConfigurationName = Release;
-};
-98F54143AB4E86B28C3AFEE0 = {
-isa = PBXProject;
-attributes = {
-BuildIndependentTargetsInParallel = YES;
-};
-buildConfigurationList = 2E8B756EC247926368D447E7;
-compatibilityVersion = "Xcode 14.0";
-developmentRegion = pt_BR;
-hasScannedForEncodings = 0;
-knownRegions = (pt_BR,Base,);
-mainGroup = AC532DF29F2C1A65E3323AA4;
-productRefGroup = FE0A091FDBFB3E9C31B7A1BD;
-projectDirPath = "";
-projectRoot = "";
-targets = (B7CC768EC3CDB4B97D360AC3,72FF22851716B9E8659A0799,);
-};
-};
-rootObject = 98F54143AB4E86B28C3AFEE0;
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DA65BC6230034C8F00B06C77 = {
+			isa = PBXBuildFile;
+			fileRef = E602A499817464D797B7C906;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5E278EF34B62E81736E8D83E = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 97F056ABFF6493CC098D945F;
+			remoteInfo = DriveWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6B973CFFAD2224A87C309349 = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DA65BC6230034C8F00B06C77,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		09AB6B1D14ECAE4BADBE69F5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "Widgets-Info.plist";
+			sourceTree = "<group>";
+		};
+		36DD783887A777B6FC6904DD = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "App-Info.plist";
+			sourceTree = "<group>";
+		};
+		8DF9C7F36FFD0BF4C2CD96DF = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Base.xcconfig;
+			sourceTree = "<group>";
+		};
+		8F2A372DC1F0C7E8E5B1CD42 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = DriveLab.entitlements;
+			sourceTree = "<group>";
+		};
+		B2EE5B8BA3A34A352645DF15 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = DriveWidgets.entitlements;
+			sourceTree = "<group>";
+		};
+		E602A499817464D797B7C906 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = DriveWidgets.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		F91288DB192297DC903FE08C = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = DriveLab.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		3A49E7C1C6CF3026EE5BBF95 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		3C38819619139A364BC2FFF4 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SharedUI;
+			sourceTree = "<group>";
+		};
+		656B31B9A4B5FA003EDBE07D = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Core;
+			sourceTree = "<group>";
+		};
+		B7BF89EB5A5269F96CBE5FD9 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		EC9E91CFCAEC007CBD85F98C = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0A40765A9D94C7C0B13C87C1 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED310B7DB1E9341DCA8AAC52 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2AC8BA37DAC32D5437812408 = {
+			isa = PBXGroup;
+			children = (
+				F91288DB192297DC903FE08C,
+				E602A499817464D797B7C906,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		383D757645B5B01E5BF68DAC = {
+			isa = PBXGroup;
+			children = (
+				B7BF89EB5A5269F96CBE5FD9,
+				EC9E91CFCAEC007CBD85F98C,
+				656B31B9A4B5FA003EDBE07D,
+				3C38819619139A364BC2FFF4,
+				3A49E7C1C6CF3026EE5BBF95,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		4EAE695AD1F489F78EA3E1C6 = {
+			isa = PBXGroup;
+			children = (
+				383D757645B5B01E5BF68DAC,
+				D1F831BEDADE6D7706CCBA24,
+				2AC8BA37DAC32D5437812408,
+			);
+			sourceTree = "<group>";
+		};
+		D1F831BEDADE6D7706CCBA24 = {
+			isa = PBXGroup;
+			children = (
+				8DF9C7F36FFD0BF4C2CD96DF,
+				36DD783887A777B6FC6904DD,
+				09AB6B1D14ECAE4BADBE69F5,
+				8F2A372DC1F0C7E8E5B1CD42,
+				B2EE5B8BA3A34A352645DF15,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		97F056ABFF6493CC098D945F = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2788B9D47EF837C686FE7DE6;
+			buildPhases = (
+				F3DBA2F9511411C366388FC2,
+				ED310B7DB1E9341DCA8AAC52,
+				03D71541129D7499E4B65442,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				EC9E91CFCAEC007CBD85F98C,
+				656B31B9A4B5FA003EDBE07D,
+				3C38819619139A364BC2FFF4,
+				3A49E7C1C6CF3026EE5BBF95,
+			);
+			name = DriveWidgets;
+			packageProductDependencies = (
+			);
+			productName = DriveWidgets;
+			productReference = E602A499817464D797B7C906;
+			productType = "com.apple.product-type.app-extension";
+		};
+		D6E05030FBD5548A5F7E2163 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 99385323F34B79E172345AAA;
+			buildPhases = (
+				019BDE4E14BED74484F8C891,
+				0A40765A9D94C7C0B13C87C1,
+				AEAF0EEBEAA54AD0368F661B,
+				6B973CFFAD2224A87C309349,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				81F0317235F871592B792EEF,
+			);
+			fileSystemSynchronizedGroups = (
+				B7BF89EB5A5269F96CBE5FD9,
+				656B31B9A4B5FA003EDBE07D,
+				3C38819619139A364BC2FFF4,
+				3A49E7C1C6CF3026EE5BBF95,
+			);
+			name = DriveLab;
+			packageProductDependencies = (
+			);
+			productName = DriveLab;
+			productReference = F91288DB192297DC903FE08C;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					D6E05030FBD5548A5F7E2163 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					97F056ABFF6493CC098D945F = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = A1806D8FE767B99D399E13F3;
+			developmentRegion = "pt-BR";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"pt-BR",
+				Base,
+			);
+			mainGroup = 4EAE695AD1F489F78EA3E1C6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2AC8BA37DAC32D5437812408;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D6E05030FBD5548A5F7E2163,
+				97F056ABFF6493CC098D945F,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		03D71541129D7499E4B65442 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AEAF0EEBEAA54AD0368F661B = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		019BDE4E14BED74484F8C891 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F3DBA2F9511411C366388FC2 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		81F0317235F871592B792EEF = {
+			isa = PBXTargetDependency;
+			target = 97F056ABFF6493CC098D945F;
+			targetProxy = 5E278EF34B62E81736E8D83E;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0D3B6E88A03AC130CEF543C5 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/DriveWidgets.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LAB_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "WIDGET_EXTENSION DEBUG $(inherited)";
+			};
+			name = Debug;
+		};
+		11AA5F4497DF3F0F66002057 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/DriveLab.entitlements;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LAB_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		1C29686AD1ABC0D15896B63C = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/DriveLab.entitlements;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/App-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LAB_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		1CD650AAEB974EC58592B781 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/DriveWidgets.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LAB_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "WIDGET_EXTENSION $(inherited)";
+			};
+			name = Release;
+		};
+		6AFE22E70BE079CBB63426F8 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8DF9C7F36FFD0BF4C2CD96DF;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D48F58F8CA231B2301441318 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8DF9C7F36FFD0BF4C2CD96DF;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2788B9D47EF837C686FE7DE6 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0D3B6E88A03AC130CEF543C5,
+				1CD650AAEB974EC58592B781,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		99385323F34B79E172345AAA = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1C29686AD1ABC0D15896B63C,
+				11AA5F4497DF3F0F66002057,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1806D8FE767B99D399E13F3 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D48F58F8CA231B2301441318,
+				6AFE22E70BE079CBB63426F8,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595;
 }

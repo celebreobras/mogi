@@ -1,0 +1,19 @@
+// Drive Lab · configuração de compilação compartilhada pelos dois alvos.
+//
+// LAB_ID: prefixo do identificador. O app usa LAB_ID, a extensão LAB_ID.widgets e o
+// App Group group.LAB_ID. Se o Xcode disser que o identificador já existe, troque o
+// final (ex.: br.dev.seunome.drivelab42).
+LAB_ID = br.dev.lbj.drivelab1ec5b2
+
+// DEVELOPMENT_TEAM: ID do seu Personal Team (10 caracteres). Prefira defini-lo em
+// Config/Local.xcconfig, que não vai para o Git. Também pode ser escolhido no Xcode.
+DEVELOPMENT_TEAM =
+
+// DRIVE_CONFIG_URL: endereço padrão da configuração remota (opcional).
+// Em xcconfig, "//" inicia comentário; use https:/$()/ no lugar de https://
+DRIVE_CONFIG_URL =
+
+MARKETING_VERSION = 0.2.0
+CURRENT_PROJECT_VERSION = 2
+
+#include? "Local.xcconfig"
